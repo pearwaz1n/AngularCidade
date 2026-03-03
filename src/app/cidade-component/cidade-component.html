@@ -1,0 +1,69 @@
+<div class="container">
+
+  <div class="display-4 text-center">Cadastro de Cidades</div>
+
+<form [formGroup]="formGroupCidade">
+
+  <div class="mb-3">
+      <label for="inputName" class="form-label">Nome</label>
+      <input formControlName="name"  type="text" class="form-control" id="inputName">
+    </div>
+
+    <div class="mb-3">
+      <label for="inputDescription" class="form-label">Uf</label>
+      <input formControlName="Uf" type="text" class="form-control" id="inputDescription">
+    </div>
+
+    <div class="mb-3">
+      <label for="inputPrice" class="form-label">População</label>
+      <input formControlName="population"   type="text" class="form-control" id="inputPrice">
+    </div>
+
+    <div class="mb-3">
+      <label for="inputPrice" class="form-label">Area</label>
+      <input formControlName="area"   type="text" class="form-control" id="inputPrice">
+    </div>
+
+    <div class="mb-3">
+      <label for="inputPrice" class="form-label">Região</label>
+      <input formControlName="region"   type="text" class="form-control" id="inputPrice">
+    </div>
+
+    <button type="submit" class="btn-primary"(click)="save()" >Salvar</button>
+</form>
+
+Informações da cidade: {{cidade.length}}
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Nome</th>
+      <th scope="col">Uf</th>
+      <th scope="col">População</th>
+      <th scope="col">Area</th>
+      <th scope="col">Região</th>
+    </tr>
+  </thead>
+    <tbody>
+       <tr *ngFor="let p of cidade">
+      <th scope="row">{{p.name}}</th>
+      <td>{{p.Uf}}</td>
+      <td>{{p.population}}</td>
+      <td>{{p.area}}</td>
+      <td>{{p.region}}</td>
+    </tr>
+</tbody>
+</table>
+
+<div class="d-inline-flex p-4 mb-3" *ngFor="let p of cidade">
+<div class="card" style="width: 18rem;">
+  <div class="card-body">
+    <h5 class="card-title">Cidades</h5>
+  </div>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item">Nome: {{p.name}}</li>
+    <li class="list-group-item">Uf: {{p.Uf}}</li>
+    <li class="list-group-item">População: {{p.population}}</li>
+    <li class="list-group-item">Area: {{p.area}}</li>
+    <li class="list-group-item">Região: {{p.region}}</li>
+  </ul>
+</div>
